@@ -4,6 +4,8 @@
 #include "Fonts/5_7_font.h"
 #include <iostream>
 
+FrameBuffer<152, 152> fb;
+
 void frameBufferTests(FrameBuffer fb);
 void printBuffer(FrameBuffer& fb);
 void lineDrawTests(Graphics graphics);
@@ -15,7 +17,6 @@ const PixelColors WHITE = PixelColors::WHITE;
 constexpr Bitmap A(5, 7, A);
 
 int main() {
-  FrameBuffer fb(152,152);
   
   // frameBufferTests(fb);
 
