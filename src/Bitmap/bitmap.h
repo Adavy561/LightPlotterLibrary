@@ -4,8 +4,8 @@
 class Bitmap {
   public:
     constexpr Bitmap(int w, int h, const uint8_t* data):
-      _height(h),
       _width(w),
+      _height(h),
       _data(data)
     {}
 
@@ -24,7 +24,7 @@ class Bitmap {
     }
 
   private:
-    const uint8_t* _data;
-    const int _height;
     const int _width;
+    const int _height;
+    const uint8_t* _data;
 };

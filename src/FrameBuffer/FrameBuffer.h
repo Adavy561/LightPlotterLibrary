@@ -6,19 +6,13 @@ struct BufferMemoryLoc{
   int shiftNum;
 };
 
-template <int Width, int Height>
-
 class FrameBuffer {
   private:
-    uint8_t buffer[(Width * Height + 7) / 8];
-    inline BufferMemoryLoc calcBufferIndex(int x, int y) {
-      int byteNum = (Width*y+x) / 8;
-      int shiftNum = (Width*y+x) % 8;
-      return BufferMemoryLoc{byteNum, shiftNum};
-    }
-    inline bool validPoint(int x, int y) {
-      return x < Width && y < Height && x >= 0 && y >= 0 ;
-    }
+    const int _width = 152;
+    const int _height = 152;
+    uint8_t _buffer[2888];
+    bool validPoint(int x, int y);
+    BufferMemoryLoc calcBufferIndex(int x, int y);
 
   public:
     void setPixel(int x, int y, bool bit);

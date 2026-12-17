@@ -4,7 +4,7 @@
 #include "Fonts/5_7_font.h"
 #include <iostream>
 
-FrameBuffer<152, 152> fb;
+FrameBuffer fb;
 
 void frameBufferTests(FrameBuffer fb);
 void printBuffer(FrameBuffer& fb);
@@ -14,7 +14,7 @@ const PixelColors BLACK = PixelColors::BLACK;
 const PixelColors WHITE = PixelColors::WHITE;
 
 
-constexpr Bitmap A(5, 7, A);
+constexpr Bitmap A(5, 7, A_data);
 
 int main() {
   
@@ -32,7 +32,7 @@ int main() {
   return 0;
 }
 
-void lineDrawTests(Graphics graphics) {
+// void lineDrawTests(Graphics graphics) {
   // To be honest I've grown a bit borded of chasing down edge cases. I will have an ai go back through and correct and optimize when I finish this version.
 
   // ===== Horizontal =====
@@ -120,7 +120,7 @@ void lineDrawTests(Graphics graphics) {
   // graphics.drawLine({153,0}, {0,153});
   // graphics.drawLine({0,153}, {153,0});
   // graphics.drawLine({153,153}, {0,0});
-}
+// }
 
 void frameBufferTests(FrameBuffer fb) {
   fb.setPixel(0,0,true);
