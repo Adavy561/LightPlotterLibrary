@@ -25,7 +25,7 @@ int main() {
 
   // lineDrawTests(graphics);
 
-  graphics.drawBitmap(Point{5,5}, A);
+  graphics.drawBitmap(Point{0,0}, A);
 
   printBuffer(fb);
 

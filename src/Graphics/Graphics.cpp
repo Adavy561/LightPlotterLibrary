@@ -2,6 +2,7 @@
 #include "../FrameBuffer/FrameBuffer.h"
 #include "../Bitmap/bitmap.h"
 #include <cmath>
+#include <iostream>
 
 Graphics::Graphics(FrameBuffer* frameBuffer) {
   fb = frameBuffer;
@@ -64,8 +65,10 @@ void Graphics::drawCircle(Point center, int radius) {}
 void Graphics::drawBitmap(Point topLeft, Bitmap bitmap) {
   for (int y_iter = 0; y_iter < bitmap.height(); y_iter++) {
     for (int x_iter = 0; x_iter < bitmap.height(); x_iter++) {
+      std::cout << "Turn:" << topLeft.x + x_iter << " " << topLeft.y + y_iter << "\n";
       if (bitmap.getPixel(x_iter, y_iter) == true) {
         Graphics::drawPixel(topLeft.x + x_iter, topLeft.y + y_iter, PixelColors::BLACK);
+        std::cout << "Printed:" << topLeft.x + x_iter << " " << topLeft.y + y_iter << "\n";
       }
     }
   }
